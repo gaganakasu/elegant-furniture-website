@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Elegant Furniture - Experience the art of luxury minimalist living. Find premium chairs, sofas, dining tables, and office workspace accents.">
+  <title>Elegant Furniture | Premium Luxury Minimalist Furniture Store</title>
+
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- --- 1. HEADER & NAVBAR --- -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        ELEGANT<span>FURNITURE</span><span class="logo-dot"></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="index.html#about" class="nav-link">About Us</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Search trigger -->
+        <button class="action-btn" id="search-btn" aria-label="Search items">
+          <i class="ri-search-line"></i>
+        </button>
+
+        <!-- Cart trigger -->
+        <button class="action-btn" id="cart-icon-btn" aria-label="Shopping Bag">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="cart-count">0</span>
+        </button>
+
+        <!-- Mobile Toggle -->
+        <button class="action-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open navigation menu">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- 2. HERO SECTION --- -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image: url('assets/hero-bg.png');"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-subtitle">Premium Living Spaces</span>
+        <h1>Transform Your Home with <span>Elegant Furniture</span></h1>
+        <p class="hero-desc">Discover our hand-curated designer collaborations combining rich walnut hardwoods,
+          luxurious bouclé fabrics, and minimalist structural lines. Built for lifetime durability and tailored to
+          inspire.</p>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn btn-primary">Shop Collection</a>
+          <a href="index.html#categories" class="btn btn-outline-white">Explore Categories</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 3. FEATURED CATEGORIES --- -->
+  <section class="section-padding container" id="categories">
+    <div class="section-header">
+      <h2>Featured Categories</h2>
+      <p>Artisanal design tailored to every corner of your home.</p>
+    </div>
+
+    <div class="categories-grid">
+      <!-- Sofas -->
+      <div class="category-card cat-sofa" onclick="window.location.href='shop.html?category=Sofas'">
+        <img src="assets/category-sofa.png" alt="Luxury Sofas" class="category-card-img">
+        <div class="category-card-overlay">
+          <span>Explore Collection</span>
+          <h3>Premium Sofas</h3>
+        </div>
+      </div>
+
+      <!-- Chairs -->
+      <div class="category-card cat-chair" onclick="window.location.href='shop.html?category=Chairs'">
+        <img src="assets/category-chair.png" alt="Designer Armchairs" class="category-card-img">
+        <div class="category-card-overlay">
+          <span>Explore Collection</span>
+          <h3>Chairs & Lounge</h3>
+        </div>
+      </div>
+
+      <!-- Dining -->
+      <div class="category-card cat-dining" onclick="window.location.href='shop.html?category=Dining%20Tables'">
+        <img src="assets/category-dining.png" alt="Elegant Dining Sets" class="category-card-img">
+        <div class="category-card-overlay">
+          <span>Explore Collection</span>
+          <h3>Dining Tables</h3>
+        </div>
+      </div>
+
+      <!-- Beds / Suites -->
+      <div class="category-card cat-beds" onclick="window.location.href='shop.html?category=Beds'">
+        <img src="assets/products/bed-frame.png" alt="Minimalist Beds" class="category-card-img">
+        <div class="category-card-overlay">
+          <span>Explore Collection</span>
+          <h3>Beds & Suites</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 4. FEATURED PRODUCTS --- -->
+  <section class="section-padding" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Curated Masterpieces</h2>
+        <p>Explore our trending luxury products built with certified premium woods.</p>
+      </div>
+
+      <div class="grid-4">
+        <!-- Product 1 (Sofa) -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <span class="product-badge">Best Seller</span>
+            <img src="assets/category-sofa.png" alt="Minimalist Bouclé Sofa" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p1" class="quick-action-btn" title="View Details"><i
+                  class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p1" data-name="Minimalist Bouclé Sofa"
+                data-price="1299" data-image="assets/category-sofa.png" data-category="Sofas" title="Add to Cart"><i
+                  class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Sofas</span>
+            <h3 class="product-title"><a href="product-details.html?id=p1">Minimalist Bouclé Sofa</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <span>(48)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$1,299.00 <span class="product-price-original">$1,599.00</span></div>
+              <button class="add-to-cart-trigger" data-id="p1" data-name="Minimalist Bouclé Sofa" data-price="1299"
+                data-image="assets/category-sofa.png" data-category="Sofas">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 (Chair) -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/category-chair.png" alt="Walnut Lounge Armchair" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p2" class="quick-action-btn" title="View Details"><i
+                  class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p2" data-name="Walnut Lounge Armchair"
+                data-price="450" data-image="assets/category-chair.png" data-category="Chairs" title="Add to Cart"><i
+                  class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Chairs</span>
+            <h3 class="product-title"><a href="product-details.html?id=p2">Walnut Lounge Armchair</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <span>(32)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$450.00</div>
+              <button class="add-to-cart-trigger" data-id="p2" data-name="Walnut Lounge Armchair" data-price="450"
+                data-image="assets/category-chair.png" data-category="Chairs">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 (Dining Table) -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/category-dining.png" alt="Scandinavian Oak Dining Table" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p3" class="quick-action-btn" title="View Details"><i
+                  class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p3" data-name="Scandinavian Oak Dining Table"
+                data-price="899" data-image="assets/category-dining.png" data-category="Dining Tables"
+                title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Dining Tables</span>
+            <h3 class="product-title"><a href="product-details.html?id=p3">Scandinavian Oak Dining Table</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-half-fill"></i>
+              <span>(19)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$899.00</div>
+              <button class="add-to-cart-trigger" data-id="p3" data-name="Scandinavian Oak Dining Table"
+                data-price="899" data-image="assets/category-dining.png" data-category="Dining Tables">Add To
+                Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 (Office Desk) -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/products/workspace-desk.png" alt="Modern Workspace Desk" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p4" class="quick-action-btn" title="View Details"><i
+                  class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p4" data-name="Modern Workspace Desk"
+                data-price="650" data-image="assets/products/workspace-desk.png" data-category="Office Furniture"
+                title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Office</span>
+            <h3 class="product-title"><a href="product-details.html?id=p4">Modern Workspace Desk</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-line"></i>
+              <span>(11)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$650.00</div>
+              <button class="add-to-cart-trigger" data-id="p4" data-name="Modern Workspace Desk" data-price="650"
+                data-image="assets/products/workspace-desk.png" data-category="Office Furniture">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 50px;">
+        <a href="shop.html" class="btn btn-secondary">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 5. WHY CHOOSE US --- -->
+  <section class="section-padding container" id="about">
+    <div class="section-header">
+      <h2>Why Choose Us</h2>
+      <p>Luxury defined by uncompromising standards of materials and customer care.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="why-card">
+        <div class="why-icon"><i class="ri-award-line"></i></div>
+        <h3>Premium Quality</h3>
+        <p>100% sustainable FSC hardwoods, Italian leathers, and structural integrity audits on all builds.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon"><i class="ri-truck-line"></i></div>
+        <h3>Free Delivery</h3>
+        <p>Complimentary premium white-glove setup on order values exceeding $999 nationwide.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon"><i class="ri-shield-check-line"></i></div>
+        <h3>Secure Payment</h3>
+        <p>Strictly encrypted card handling and interest-free installment integrations available.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon"><i class="ri-refresh-line"></i></div>
+        <h3>Easy Returns</h3>
+        <p>Enjoy our 30-day satisfaction window with zero restocking fees for your absolute peace of mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 6. CAMPAIGNS / SPECIAL OFFERS --- -->
+  <section class="section-padding container">
+    <div class="offers-grid">
+      <!-- Offer 1 -->
+      <div class="offer-banner">
+        <div class="offer-banner-bg" style="background-image: url('assets/hero-bg.png'); filter: brightness(0.6);">
+        </div>
+        <div class="offer-overlay"></div>
+        <div class="offer-content">
+          <span class="offer-tag">Limited Release</span>
+          <h3>The Oak Heritage Collaboration</h3>
+          <p>Indulge in hand-carved designer coffee tables up to 25% off.</p>
+          <a href="shop.html?category=Dining%20Tables" class="btn btn-outline-white">Explore Deal</a>
+        </div>
+      </div>
+
+      <!-- Offer 2 -->
+      <div class="offer-banner">
+        <div class="offer-banner-bg"
+          style="background-image: url('assets/category-sofa.png'); filter: brightness(0.6);"></div>
+        <div class="offer-overlay"></div>
+        <div class="offer-content">
+          <span class="offer-tag">Showroom Deals</span>
+          <h3>Summer Bouclé Collection</h3>
+          <p>Get a complimentary ottoman with any premium sofa purchase.</p>
+          <a href="shop.html?category=Sofas" class="btn btn-outline-white">Claim Offer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 7. CUSTOMER TESTIMONIALS --- -->
+  <section class="section-padding" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Customer Testimonials</h2>
+        <p>Hear what designers and homeowners say about our curated styles.</p>
+      </div>
+
+      <div class="testimonials-slider">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-slide active">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=faces"
+            alt="Sarah Jenkins" class="testimonial-avatar">
+          <p class="testimonial-quote">"The bouclé sofa from Elegant Furniture transformed our entire living layout. Its
+            sleek wooden plinth, coupled with the dense comforting fabric, generates constant praise from our guests."
+          </p>
+          <div class="testimonial-author">Sarah Jenkins</div>
+          <div class="testimonial-role">Interior Designer, NY Spaces</div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-slide">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=faces"
+            alt="David Miller" class="testimonial-avatar">
+          <p class="testimonial-quote">"White-glove delivery assembled my oak dining set within minutes. The wood grains
+            are absolutely gorgeous, matching the warm luxury aesthetic of our high-end home."</p>
+          <div class="testimonial-author">David Miller</div>
+          <div class="testimonial-role">Homeowner, Beverly Hills</div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-slide">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=faces"
+            alt="Elena Rostova" class="testimonial-avatar">
+          <p class="testimonial-quote">"I had a custom configuration inquiry for our corporate office reception.
+            Customer care assisted me overnight, rendering the workspace armchair selection an effortless pleasure."</p>
+          <div class="testimonial-author">Elena Rostova</div>
+          <div class="testimonial-role">Architect, Loft Studio</div>
+        </div>
+      </div>
+
+      <div class="slider-dots"></div>
+    </div>
+  </section>
+
+  <!-- --- 8. NEWSLETTER SUBSCRIPTION --- -->
+  <section class="section-padding newsletter text-center">
+    <div class="container">
+      <h2>Join The Elegant Club</h2>
+      <p>Subscribe to receive early releases, curated styling catalogs, and private collections direct to your inbox.
+      </p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your Email Address" class="newsletter-input" required
+          aria-label="Email for newsletter subscription">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- --- 9. CONTACT SECTION --- -->
+  <section class="section-padding container" id="contact">
+    <div class="section-header">
+      <h2>Contact Us</h2>
+      <p>Reach out to our designers or locate showrooms near you.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Address/Info details -->
+      <div style="display: flex; flex-direction: column; justify-content: center;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Get in Touch</h3>
+        <p style="margin-bottom: 30px; font-size: 1.05rem;">We would love to host you in our galleries or discuss your
+          custom furnishing project via video consult.</p>
+
+        <div class="footer-contact-item" style="color: var(--text-muted); margin-bottom: 20px;">
+          <i class="ri-map-pin-line" style="font-size: 1.3rem; color: var(--primary-wood);"></i>
+          <div>
+            <h4 style="font-family: var(--font-sans); color: var(--text-main); font-size: 0.95rem; margin-bottom: 4px;">
+              Main Showroom</h4>
+            789 Designer Row, Fifth Avenue, New York, NY 10001
+          </div>
+        </div>
+
+        <div class="footer-contact-item" style="color: var(--text-muted); margin-bottom: 20px;">
+          <i class="ri-phone-line" style="font-size: 1.3rem; color: var(--primary-wood);"></i>
+          <div>
+            <h4 style="font-family: var(--font-sans); color: var(--text-main); font-size: 0.95rem; margin-bottom: 4px;">
+              Phone Call</h4>
+            +1 (800) 456-7890 (Toll-Free)
+          </div>
+        </div>
+
+        <div class="footer-contact-item" style="color: var(--text-muted);">
+          <i class="ri-mail-line" style="font-size: 1.3rem; color: var(--primary-wood);"></i>
+          <div>
+            <h4 style="font-family: var(--font-sans); color: var(--text-main); font-size: 0.95rem; margin-bottom: 4px;">
+              Email Support</h4>
+            concierge@elegantfurniture.com
+          </div>
+        </div>
+      </div>
+
+      <!-- Form panel -->
+      <div class="glass-panel" style="padding: 40px; border: 1px solid var(--bg-secondary);">
+        <form id="contact-form">
+          <div style="margin-bottom: 20px;">
+            <label for="contact-name"
+              style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; font-weight: 500;">Full
+              Name *</label>
+            <input type="text" id="contact-name" required placeholder="John Doe"
+              style="width: 100%; padding: 12px; border: 1px solid var(--bg-secondary); border-radius: var(--border-radius-sm); background-color: var(--bg-primary);">
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label for="contact-email"
+              style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; font-weight: 500;">Email
+              Address *</label>
+            <input type="email" id="contact-email" required placeholder="john@example.com"
+              style="width: 100%; padding: 12px; border: 1px solid var(--bg-secondary); border-radius: var(--border-radius-sm); background-color: var(--bg-primary);">
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label for="contact-subject"
+              style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; font-weight: 500;">Subject</label>
+            <input type="text" id="contact-subject" placeholder="Custom Configuration Inquiry"
+              style="width: 100%; padding: 12px; border: 1px solid var(--bg-secondary); border-radius: var(--border-radius-sm); background-color: var(--bg-primary);">
+          </div>
+
+          <div style="margin-bottom: 30px;">
+            <label for="contact-message"
+              style="display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; font-weight: 500;">Your
+              Message *</label>
+            <textarea id="contact-message" required rows="4"
+              placeholder="Hello, I am interested in custom dimensions for..."
+              style="width: 100%; padding: 12px; border: 1px solid var(--bg-secondary); border-radius: var(--border-radius-sm); background-color: var(--bg-primary); font-family: inherit; resize: vertical;"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- 10. FOOTER --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">ELEGANT<span>FURNITURE</span><span class="logo-dot"></span></div>
+          <p>Premium furniture store with a clean, minimalist, and luxury design. Elevating domestic architecture and
+            visual comfort across generations.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social-icon" aria-label="Pinterest"><i class="ri-pinterest-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="ri-twitter-line"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop Catalog</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#about">About Us</a>
+            <a href="index.html#contact">Contact Support</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <div class="footer-links">
+            <a href="shop.html?category=Sofas">Luxury Sofas</a>
+            <a href="shop.html?category=Chairs">Lounge Chairs</a>
+            <a href="shop.html?category=Dining%20Tables">Dining Tables</a>
+            <a href="shop.html?category=Office%20Furniture">Office Space</a>
+            <a href="shop.html?category=Beds">Beds & Suites</a>
+            <a href="shop.html?category=Wardrobes">Fine Wardrobes</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Info</h3>
+          <div class="footer-contact-item">
+            <i class="ri-map-pin-line"></i>
+            <span>789 Designer Row, Fifth Avenue, New York, NY 10001</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="ri-phone-line"></i>
+            <span>+1 (800) 456-7890</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="ri-mail-line"></i>
+            <span>concierge@elegantfurniture.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Elegant Furniture. All Rights Reserved. Crafted for high-end living.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- CART DRAWER DRAW OVERLAY --- -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h2>Your Bag</h2>
+        <i class="ri-close-line cart-drawer-close" id="cart-drawer-close"></i>
+      </div>
+
+      <!-- Cart Drawer items list populated dynamically -->
+      <div class="cart-drawer-items"></div>
+
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" style="font-weight: 500;">$0.00</span>
+        </div>
+        <div class="cart-summary-row" style="font-weight: 700; margin-bottom: 24px;">
+          <span>Estimated Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary cart-drawer-checkout-btn" id="checkout-btn">Proceed To Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- SEARCH MODAL OVERLAY --- -->
+  <div class="search-overlay" id="search-overlay">
+    <i class="ri-close-line search-close" id="search-close"></i>
+    <div class="search-container">
+      <h3 class="search-title">What are you looking for?</h3>
+      <div class="search-input-wrapper">
+        <input type="text" placeholder="Search by couch, desk, walnut..." class="search-input-bar"
+          id="search-input-bar">
+        <i class="ri-search-line search-btn-trigger"></i>
+      </div>
+      <div class="search-results-preview">
+        <!-- Results show dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Script links -->
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

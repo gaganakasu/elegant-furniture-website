@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View product specifications, designer details, and custom choices for premium Elegant Furniture masterworks.">
+  <title>Product Details | Elegant Furniture</title>
+  
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- --- 1. HEADER & NAVBAR --- -->
+  <header class="header scrolled" style="position: sticky;">
+    <div class="container">
+      <a href="index.html" class="logo">
+        ELEGANT<span>FURNITURE</span><span class="logo-dot"></span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="index.html#about" class="nav-link">About Us</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="action-btn" id="search-btn" aria-label="Search items">
+          <i class="ri-search-line"></i>
+        </button>
+        
+        <button class="action-btn" id="cart-icon-btn" aria-label="Shopping Bag">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="cart-count">0</span>
+        </button>
+        
+        <button class="action-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- BREADCRUMB --- -->
+  <div class="container" style="padding: 24px 0 0 0; font-size: 0.9rem; color: var(--text-muted);">
+    <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="shop.html">Shop Catalog</a> &nbsp;/&nbsp; <span style="color: var(--text-main);" id="detail-category-breadcrumb">Product Details</span>
+  </div>
+
+  <!-- --- PRODUCT VIEW GRID --- -->
+  <section class="container section-padding" style="padding-top: 20px;">
+    <div class="product-detail-grid">
+      <!-- A. Left Panel: Interactive Gallery -->
+      <div class="product-gallery">
+        <div class="main-image-container">
+          <img src="assets/category-sofa.png" id="detail-main-img" class="main-detail-image" alt="Luxury Bouclé Sofa">
+        </div>
+        <div class="thumbnail-strip">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- B. Right Panel: Product Configuration -->
+      <div class="detail-info-panel">
+        <span class="product-category" id="detail-category" style="font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; display: block; margin-bottom: 8px;">SOFAS</span>
+        <h1 id="detail-title" style="font-size: 2.6rem; line-height: 1.15; margin-bottom: 15px;">Minimalist Bouclé Sofa</h1>
+        
+        <div class="detail-rating">
+          <div id="detail-rating-stars" style="color: #ffb100; font-size: 0.95rem; display: flex; gap: 4px;">
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+          </div>
+          <span id="detail-rating-count">(4.8 / 5.0 Rating)</span>
+        </div>
+
+        <div class="detail-price" id="detail-price">$1,299.00</div>
+        
+        <p class="detail-desc" id="detail-desc-main">
+          Experience soft support and unparalleled minimalist comfort. Hand-tailored in high-weight textured bouclé upholstery, it features a warm solid oak wrap foundation designed for organic warmth and structural durability.
+        </p>
+
+        <!-- Configuration: Color Swatches -->
+        <div style="margin-bottom: 24px;">
+          <h4 style="font-family: var(--font-sans); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; font-weight: 600; letter-spacing: 0.05em;">Finish / Color Choice</h4>
+          <div class="color-swatch-list">
+            <span class="color-swatch active" style="background-color: #eae2d5;" data-color-name="Warm Beige" title="Warm Beige"></span>
+            <span class="color-swatch" style="background-color: #c0b3a3;" data-color-name="Oatmeal" title="Oatmeal"></span>
+            <span class="color-swatch" style="background-color: #4f4138;" data-color-name="Dark Walnut" title="Dark Walnut"></span>
+            <span class="color-swatch" style="background-color: #1e1e1e;" data-color-name="Charcoal Black" title="Charcoal Black"></span>
+          </div>
+        </div>
+
+        <!-- Configuration: Quantity & Add to Cart -->
+        <div class="purchase-panel">
+          <div class="qty-selector">
+            <button class="qty-btn detail-qty-minus">-</button>
+            <div class="qty-val" id="detail-qty-val">1</div>
+            <button class="qty-btn detail-qty-plus">+</button>
+          </div>
+          <button class="btn btn-primary add-to-cart-trigger" data-id="" data-name="" data-price="" data-image="" data-category="">
+            Add to Bag
+          </button>
+        </div>
+
+        <!-- Dynamic Tabs -->
+        <div class="detail-tabs">
+          <div class="tab-nav">
+            <span class="tab-btn active" data-tab="tab-desc">Description</span>
+            <span class="tab-btn" data-tab="tab-specs">Specifications</span>
+            <span class="tab-btn" data-tab="tab-care">Care & Assembly</span>
+          </div>
+          
+          <div class="tab-content active" id="tab-desc">
+            <p>Crafted specifically for design aficionados, the collection features clean lines and a floating aesthetic profile. The cushion core incorporates dense hypoallergenic foam wraps paired with feather-fill backing elements for soft structural support.</p>
+          </div>
+          
+          <div class="tab-content" id="tab-specs">
+            <div class="detail-meta">
+              <div class="meta-row">
+                <span class="meta-label">Dimensions</span>
+                <span class="meta-value">W: 88" x D: 38" x H: 31" (Seat H: 17.5")</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Materials</span>
+                <span class="meta-value">Solid walnut hardwoods, Belgian linen blend, premium high-resiliency foam</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Manufacturer</span>
+                <span class="meta-value">Elegant Design Studio (FSC Certified)</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Assembly</span>
+                <span class="meta-value">Complimentary setup on delivery (no self assembly needed)</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="tab-content" id="tab-care">
+            <p>Dust frame regularly with a dry micro-fiber cloth. Avoid applying harsh household detergents or direct sunlight exposures. Rotate seat pads monthly to maintain uniform aesthetic distributions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- RELATED MASTERPIECES --- -->
+  <section class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid rgba(0,0,0,0.03);">
+    <div class="container">
+      <div class="section-header">
+        <h2>You May Also Like</h2>
+        <p>Curated coordinates that sit beautifully alongside this design.</p>
+      </div>
+      
+      <div class="grid-4" id="related-products-list">
+        <!-- Filled dynamically or hardcoded coordinates for premium mockups -->
+        <!-- Coordinate 1 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/category-chair.png" alt="Walnut Lounge Armchair" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p2" class="quick-action-btn" title="View Details"><i class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p2" data-name="Walnut Lounge Armchair" data-price="450" data-image="assets/category-chair.png" data-category="Chairs" title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Chairs</span>
+            <h3 class="product-title"><a href="product-details.html?id=p2">Walnut Lounge Armchair</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <span>(32)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$450.00</div>
+              <button class="add-to-cart-trigger" data-id="p2" data-name="Walnut Lounge Armchair" data-price="450" data-image="assets/category-chair.png" data-category="Chairs">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinate 2 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/products/coffee-table.png" alt="Marble Topped Coffee Table" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p8" class="quick-action-btn" title="View Details"><i class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p8" data-name="Marble Topped Coffee Table" data-price="520" data-image="assets/products/coffee-table.png" data-category="Dining Tables" title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Dining Tables</span>
+            <h3 class="product-title"><a href="product-details.html?id=p8">Marble Topped Coffee Table</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-half-fill"></i>
+              <span>(23)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$520.00</div>
+              <button class="add-to-cart-trigger" data-id="p8" data-name="Marble Topped Coffee Table" data-price="520" data-image="assets/products/coffee-table.png" data-category="Dining Tables">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinate 3 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/products/workspace-desk.png" alt="Modern Workspace Desk" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p4" class="quick-action-btn" title="View Details"><i class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p4" data-name="Modern Workspace Desk" data-price="650" data-image="assets/products/workspace-desk.png" data-category="Office Furniture" title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Office</span>
+            <h3 class="product-title"><a href="product-details.html?id=p4">Modern Workspace Desk</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-line"></i>
+              <span>(11)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$650.00</div>
+              <button class="add-to-cart-trigger" data-id="p4" data-name="Modern Workspace Desk" data-price="650" data-image="assets/products/workspace-desk.png" data-category="Office Furniture">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coordinate 4 -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img src="assets/products/wingback-chair.png" alt="Classic Wingback Armchair" class="product-img">
+            <div class="product-actions-hover">
+              <a href="product-details.html?id=p5" class="quick-action-btn" title="View Details"><i class="ri-eye-line"></i></a>
+              <button class="quick-action-btn quick-add-cart" data-id="p5" data-name="Classic Wingback Armchair" data-price="380" data-image="assets/products/wingback-chair.png" data-category="Chairs" title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Chairs</span>
+            <h3 class="product-title"><a href="product-details.html?id=p5">Classic Wingback Armchair</a></h3>
+            <div class="product-rating">
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-fill"></i>
+              <i class="ri-star-half-fill"></i>
+              <span>(14)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">$380.00</div>
+              <button class="add-to-cart-trigger" data-id="p5" data-name="Classic Wingback Armchair" data-price="380" data-image="assets/products/wingback-chair.png" data-category="Chairs">Add To Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- FOOTER --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">ELEGANT<span>FURNITURE</span><span class="logo-dot"></span></div>
+          <p>Premium furniture store with a clean, minimalist, and luxury design. Elevating domestic architecture and visual comfort across generations.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social-icon" aria-label="Pinterest"><i class="ri-pinterest-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="ri-twitter-line"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop Catalog</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#about">About Us</a>
+            <a href="index.html#contact">Contact Support</a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <div class="footer-links">
+            <a href="shop.html?category=Sofas">Luxury Sofas</a>
+            <a href="shop.html?category=Chairs">Lounge Chairs</a>
+            <a href="shop.html?category=Dining%20Tables">Dining Tables</a>
+            <a href="shop.html?category=Office%20Furniture">Office Space</a>
+            <a href="shop.html?category=Beds">Beds & Suites</a>
+            <a href="shop.html?category=Wardrobes">Fine Wardrobes</a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Contact Info</h3>
+          <div class="footer-contact-item">
+            <i class="ri-map-pin-line"></i>
+            <span>789 Designer Row, Fifth Avenue, New York, NY 10001</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="ri-phone-line"></i>
+            <span>+1 (800) 456-7890</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="ri-mail-line"></i>
+            <span>concierge@elegantfurniture.com</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 Elegant Furniture. All Rights Reserved. Crafted for high-end living.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- CART DRAWER DRAW OVERLAY --- -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h2>Your Bag</h2>
+        <i class="ri-close-line cart-drawer-close" id="cart-drawer-close"></i>
+      </div>
+      
+      <div class="cart-drawer-items"></div>
+      
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" style="font-weight: 500;">$0.00</span>
+        </div>
+        <div class="cart-summary-row" style="font-weight: 700; margin-bottom: 24px;">
+          <span>Estimated Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary cart-drawer-checkout-btn" id="checkout-btn">Proceed To Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- SEARCH MODAL OVERLAY --- -->
+  <div class="search-overlay" id="search-overlay">
+    <i class="ri-close-line search-close" id="search-close"></i>
+    <div class="search-container">
+      <h3 class="search-title">What are you looking for?</h3>
+      <div class="search-input-wrapper">
+        <input type="text" placeholder="Search by couch, desk, walnut..." class="search-input-bar" id="search-input-bar">
+        <i class="ri-search-line search-btn-trigger"></i>
+      </div>
+      <div class="search-results-preview"></div>
+    </div>
+  </div>
+
+  <!-- Script links -->
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    // Update breadcrumb from query parameter
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id') || 'p1';
+      const prod = PRODUCTS_DATA.find(p => p.id === productId);
+      if (prod) {
+        document.getElementById('detail-category-breadcrumb').textContent = prod.name;
+      }
+    });
+  </script>
+</body>
+</html>

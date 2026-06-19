@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop the premium catalog of Elegant Furniture. Discover luxury minimalist chairs, designer sofas, high-end dining tables, and bedroom suites.">
+  <title>Shop Collection | Elegant Furniture</title>
+  
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- --- 1. HEADER & NAVBAR --- -->
+  <header class="header scrolled" style="position: sticky;">
+    <div class="container">
+      <a href="index.html" class="logo">
+        ELEGANT<span>FURNITURE</span><span class="logo-dot"></span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <a href="index.html#categories" class="nav-link">Categories</a>
+        <a href="index.html#about" class="nav-link">About Us</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="action-btn" id="search-btn" aria-label="Search items">
+          <i class="ri-search-line"></i>
+        </button>
+        
+        <button class="action-btn" id="cart-icon-btn" aria-label="Shopping Bag">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="cart-count">0</span>
+        </button>
+        
+        <button class="action-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu">
+          <i class="ri-menu-line"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- SHOP HERO HEADER --- -->
+  <section class="section-padding" style="background-color: var(--bg-secondary); padding: 50px 0; border-bottom: 1px solid rgba(0,0,0,0.03);">
+    <div class="container" style="text-align: center;">
+      <h1 style="font-size: 2.8rem; margin-bottom: 8px;">The Catalog</h1>
+      <p style="font-style: italic;">Carefully designed pieces configured to enhance modern interior architecture.</p>
+    </div>
+  </section>
+
+  <!-- --- MAIN SHOP SECTION --- -->
+  <div class="container section-padding">
+    <div class="shop-layout">
+      <!-- 1. Sidebar Filters -->
+      <aside class="shop-sidebar">
+        <!-- Widget: Search -->
+        <div class="sidebar-widget">
+          <h4>Search Catalog</h4>
+          <div style="display: flex; border-bottom: 1px solid var(--text-muted); padding-bottom: 6px;">
+            <input type="text" id="shop-search" placeholder="Type keywords..." style="flex-grow:1; font-size:0.95rem; background:transparent;" aria-label="Search products inside catalog">
+            <i class="ri-search-line" style="color:var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <!-- Widget: Categories -->
+        <div class="sidebar-widget">
+          <h4>Categories</h4>
+          <div class="filter-list" id="category-filters">
+            <div class="filter-item active" data-category="All">
+              <span>All Collections</span>
+              <span>(8)</span>
+            </div>
+            <div class="filter-item" data-category="Sofas">
+              <span>Sofas</span>
+              <span>(1)</span>
+            </div>
+            <div class="filter-item" data-category="Beds">
+              <span>Beds & Suites</span>
+              <span>(1)</span>
+            </div>
+            <div class="filter-item" data-category="Dining Tables">
+              <span>Dining Tables</span>
+              <span>(2)</span>
+            </div>
+            <div class="filter-item" data-category="Office Furniture">
+              <span>Office Workspace</span>
+              <span>(1)</span>
+            </div>
+            <div class="filter-item" data-category="Chairs">
+              <span>Chairs & Armchairs</span>
+              <span>(2)</span>
+            </div>
+            <div class="filter-item" data-category="Wardrobes">
+              <span>Wardrobes</span>
+              <span>(1)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget: Price Filter -->
+        <div class="sidebar-widget">
+          <h4>Filter by Price</h4>
+          <div class="filter-list" id="price-filters">
+            <div class="filter-item active" data-price="All">
+              <span>All Prices</span>
+            </div>
+            <div class="filter-item" data-price="under-500">
+              <span>Under $500</span>
+            </div>
+            <div class="filter-item" data-price="500-1000">
+              <span>$500 - $1,000</span>
+            </div>
+            <div class="filter-item" data-price="over-1000">
+              <span>Over $1,000</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 2. Catalog Content Grid -->
+      <main class="shop-content">
+        <!-- Toolbar -->
+        <div class="shop-toolbar">
+          <div class="shop-results-count" id="results-count">Showing all 8 results</div>
+          <div class="shop-sort">
+            <label for="shop-sort-select" style="font-size:0.9rem; color:var(--text-muted); margin-right:8px;">Sort by:</label>
+            <select id="shop-sort-select">
+              <option value="featured">Featured Masterpieces</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid Container (populated dynamically) -->
+        <div class="grid-3" id="shop-products-grid">
+          <!-- Fallback or dynamic items go here -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- --- FOOTER --- -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">ELEGANT<span>FURNITURE</span><span class="logo-dot"></span></div>
+          <p>Premium furniture store with a clean, minimalist, and luxury design. Elevating domestic architecture and visual comfort across generations.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social-icon" aria-label="Pinterest"><i class="ri-pinterest-fill"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="ri-twitter-line"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop Catalog</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#about">About Us</a>
+            <a href="index.html#contact">Contact Support</a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <div class="footer-links">
+            <a href="shop.html?category=Sofas">Luxury Sofas</a>
+            <a href="shop.html?category=Chairs">Lounge Chairs</a>
+            <a href="shop.html?category=Dining%20Tables">Dining Tables</a>
+            <a href="shop.html?category=Office%20Furniture">Office Space</a>
+            <a href="shop.html?category=Beds">Beds & Suites</a>
+            <a href="shop.html?category=Wardrobes">Fine Wardrobes</a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Contact Info</h3>
+          <div class="footer-contact-item">
+            <i class="ri-map-pin-line"></i>
+            <span>789 Designer Row, Fifth Avenue, New York, NY 10001</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="ri-phone-line"></i>
+            <span>+1 (800) 456-7890</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="ri-mail-line"></i>
+            <span>concierge@elegantfurniture.com</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 Elegant Furniture. All Rights Reserved. Crafted for high-end living.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- CART DRAWER DRAW OVERLAY --- -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h2>Your Bag</h2>
+        <i class="ri-close-line cart-drawer-close" id="cart-drawer-close"></i>
+      </div>
+      
+      <div class="cart-drawer-items"></div>
+      
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" style="font-weight: 500;">$0.00</span>
+        </div>
+        <div class="cart-summary-row" style="font-weight: 700; margin-bottom: 24px;">
+          <span>Estimated Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary cart-drawer-checkout-btn" id="checkout-btn">Proceed To Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- SEARCH MODAL OVERLAY --- -->
+  <div class="search-overlay" id="search-overlay">
+    <i class="ri-close-line search-close" id="search-close"></i>
+    <div class="search-container">
+      <h3 class="search-title">What are you looking for?</h3>
+      <div class="search-input-wrapper">
+        <input type="text" placeholder="Search by couch, desk, walnut..." class="search-input-bar" id="search-input-bar">
+        <i class="ri-search-line search-btn-trigger"></i>
+      </div>
+      <div class="search-results-preview"></div>
+    </div>
+  </div>
+
+  <!-- Script links -->
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <!-- Inline shop runner for filter state management -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initShopPage();
+    });
+
+    function initShopPage() {
+      const grid = document.getElementById('shop-products-grid');
+      if (!grid) return;
+
+      const searchInput = document.getElementById('shop-search');
+      const sortSelect = document.getElementById('shop-sort-select');
+      const categoryFilters = document.querySelectorAll('#category-filters .filter-item');
+      const priceFilters = document.querySelectorAll('#price-filters .filter-item');
+      const countLabel = document.getElementById('results-count');
+
+      // State
+      let selectedCategory = 'All';
+      let selectedPriceRange = 'All';
+      let searchQuery = '';
+      let sortBy = 'featured';
+
+      // Load URL parameters on initial load
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlCat = urlParams.get('category');
+      if (urlCat) {
+        selectedCategory = urlCat;
+        categoryFilters.forEach(item => {
+          if (item.getAttribute('data-category') === selectedCategory) {
+            item.classList.add('active');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+      }
+
+      // Event: category click
+      categoryFilters.forEach(item => {
+        item.addEventListener('click', () => {
+          categoryFilters.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          selectedCategory = item.getAttribute('data-category');
+          renderFilteredProducts();
+        });
+      });
+
+      // Event: price click
+      priceFilters.forEach(item => {
+        item.addEventListener('click', () => {
+          priceFilters.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          selectedPriceRange = item.getAttribute('data-price');
+          renderFilteredProducts();
+        });
+      });
+
+      // Event: search input
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderFilteredProducts();
+      });
+
+      // Event: sort select
+      sortSelect.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderFilteredProducts();
+      });
+
+      // Render items
+      function renderFilteredProducts() {
+        // 1. Filter
+        let items = PRODUCTS_DATA.filter(prod => {
+          // Category match
+          const catMatch = selectedCategory === 'All' || prod.category === selectedCategory;
+          
+          // Price match
+          let priceMatch = true;
+          if (selectedPriceRange === 'under-500') {
+            priceMatch = prod.price < 500;
+          } else if (selectedPriceRange === '500-1000') {
+            priceMatch = prod.price >= 500 && prod.price <= 1000;
+          } else if (selectedPriceRange === 'over-1000') {
+            priceMatch = prod.price > 1000;
+          }
+
+          // Search query match
+          const searchMatch = searchQuery === '' || 
+                              prod.name.toLowerCase().includes(searchQuery) ||
+                              prod.category.toLowerCase().includes(searchQuery);
+
+          return catMatch && priceMatch && searchMatch;
+        });
+
+        // 2. Sort
+        if (sortBy === 'price-low') {
+          items.sort((a, b) => a.price - b.price);
+        } else if (sortBy === 'price-high') {
+          items.sort((a, b) => b.price - a.price);
+        } else if (sortBy === 'rating') {
+          items.sort((a, b) => b.rating - a.rating);
+        } else {
+          // featured
+          items.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        }
+
+        // Update count label
+        countLabel.textContent = `Showing ${items.length} of ${PRODUCTS_DATA.length} results`;
+
+        // Generate HTML
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; padding: 60px 0; text-align: center; color: var(--text-muted);">
+              <i class="ri-search-2-line" style="font-size: 3rem; margin-bottom: 16px; display: inline-block;"></i>
+              <p style="font-size: 1.1rem; font-style: italic;">No matching products found. Try adjusting your filters or search keywords.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = items.map(prod => `
+          <div class="product-card" style="animation: fadeInUp 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;">
+            <div class="product-img-wrapper">
+              ${prod.featured ? '<span class="product-badge">Featured</span>' : ''}
+              <img src="${prod.image}" alt="${prod.name}" class="product-img">
+              <div class="product-actions-hover">
+                <a href="product-details.html?id=${prod.id}" class="quick-action-btn" title="View Details"><i class="ri-eye-line"></i></a>
+                <button class="quick-action-btn quick-add-cart" data-id="${prod.id}" data-name="${prod.name}" data-price="${prod.price}" data-image="${prod.image}" data-category="${prod.category}" title="Add to Cart"><i class="ri-shopping-cart-2-line"></i></button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">${prod.category}</span>
+              <h3 class="product-title"><a href="product-details.html?id=${prod.id}">${prod.name}</a></h3>
+              <div class="product-rating">
+                ${generateStarsHTML(prod.rating)}
+                <span>(${Math.floor(prod.price/30)})</span>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">$${prod.price.toFixed(2)}</div>
+                <button class="add-to-cart-trigger" data-id="${prod.id}" data-name="${prod.name}" data-price="${prod.price}" data-image="${prod.image}" data-category="${prod.category}">Add To Bag</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function generateStarsHTML(rating) {
+        let starsHTML = '';
+        const fullStars = Math.floor(rating);
+        for (let i = 0; i < 5; i++) {
+          if (i < fullStars) {
+            starsHTML += '<i class="ri-star-fill"></i>';
+          } else {
+            starsHTML += '<i class="ri-star-line"></i>';
+          }
+        }
+        return starsHTML;
+      }
+
+      // Initial run
+      renderFilteredProducts();
+    }
+  </script>
+</body>
+</html>
